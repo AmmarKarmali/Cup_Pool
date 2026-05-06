@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cup Pool · WC 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0E1A;
+    --bg-2: #131829;
+    --surface: #1A2038;
+    --gold: #E8B547;
+    --red: #E63946;
+    --green: #06A77D;
+    --text: #F5F1E8;
+    --muted: #8A93A6;
+    --border: rgba(245, 241, 232, 0.08);
+    --border-strong: rgba(245, 241, 232, 0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 80% -10%, rgba(232, 181, 71, 0.08), transparent 50%),
+      radial-gradient(circle at 0% 100%, rgba(6, 167, 125, 0.05), transparent 50%),
+      var(--bg);
+    min-height: 100vh;
+  }
+
+  .display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.02em; }
+  .serif { font-family: 'Fraunces', serif; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+  /* HERO */
+  header.hero {
+    padding: 40px 20px 30px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-content { max-width: 1200px; margin: 0 auto; position: relative; }
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 12vw, 140px);
+    line-height: 0.85;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .hero-title .accent { color: var(--gold); font-style: italic; }
+  .hero-sub {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 600px;
+    margin-top: 12px;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .meta-item .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .meta-item .value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--text);
+    margin-top: 4px;
+  }
+  .meta-item .value.gold { color: var(--gold); }
+
+  /* TABS */
+  nav.tabs {
+    display: flex;
+    gap: 4px;
+    padding: 16px 20px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-btn {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    border-radius: 2px;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    color: var(--bg);
+    background: var(--gold);
+    font-weight: 700;
+  }
+
+  .tab-content { padding: 40px 20px 80px; }
+  .tab-pane { display: none; max-width: 1200px; margin: 0 auto; }
+  .tab-pane.active { display: block; }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    margin-bottom: 4px;
+  }
+  .section-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  /* LEADERBOARD */
+  .leaderboard {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .lb-header {
+    display: grid;
+    grid-template-columns: 50px 1fr 90px 110px;
+    padding: 14px 20px;
+    background: rgba(232, 181, 71, 0.08);
+    border-bottom: 1px solid var(--border-strong);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .lb-row {
+    display: grid;
+    grid-template-columns: 50px 1fr 90px 110px;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+    transition: background 0.15s ease;
+  }
+  .lb-row:last-child { border-bottom: none; }
+  .lb-row:hover { background: rgba(255,255,255,0.02); }
+  .lb-rank {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--muted);
+  }
+  .lb-row.top-1 .lb-rank { color: var(--gold); font-size: 36px; }
+  .lb-row.top-2 .lb-rank { color: #C0C5CE; font-size: 32px; }
+  .lb-row.top-3 .lb-rank { color: #CD7F32; font-size: 32px; }
+  .lb-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 22px;
+  }
+  .lb-name-sub {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  .lb-alive {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .lb-points {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    text-align: right;
+    color: var(--gold);
+  }
+  .lb-prize {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--green);
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  /* PLAYER CARDS */
+  .players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .player-card {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    position: relative;
+  }
+  .player-card .name {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 28px;
+    margin-bottom: 4px;
+  }
+  .player-card .player-points {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    text-align: right;
+  }
+  .player-card .player-points .pts {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--gold);
+    line-height: 0.9;
+  }
+  .player-card .player-points .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .pool-block { margin-top: 14px; }
+  .pool-block .pool-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .pool-block .pool-1 .pool-label { color: var(--gold); }
+  .pool-block .pool-2 .pool-label { color: #d4a4eb; }
+  .team-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    padding: 6px 10px;
+    border-radius: 3px;
+    margin: 0 4px 4px 0;
+    font-size: 13px;
+    border: 1px solid var(--border);
+  }
+  .team-chip .team-name { font-weight: 500; }
+  .team-chip .team-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .team-chip.alive { border-color: var(--green); }
+  .team-chip.alive .team-status { color: var(--green); }
+  .team-chip.eliminated { opacity: 0.5; }
+  .team-chip.eliminated .team-name { text-decoration: line-through; }
+  .team-chip.champion { border-color: var(--gold); background: rgba(232,181,71,0.1); }
+  .team-chip.champion .team-status { color: var(--gold); }
+
+  /* SCORING TABLE */
+  .scoring-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 12px;
+  }
+  @media (max-width: 700px) { .scoring-grid { grid-template-columns: 1fr; } }
+  .scoring-card {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+  }
+  .scoring-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    margin-bottom: 16px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .score-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .score-row:last-child { border-bottom: none; }
+  .score-row .label-text { font-size: 14px; }
+  .score-row .label-text small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .score-row .points {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--gold);
+    margin-left: 12px;
+  }
+  .score-row .points.green { color: var(--green); }
+
+  /* RESULTS UPDATE */
+  .results-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-btn {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 3px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--border-strong); }
+  .filter-btn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); font-weight: 700; }
+
+  .teams-table {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .table-header {
+    display: grid;
+    grid-template-columns: 1fr 60px 60px 60px 1.6fr 70px;
+    gap: 12px;
+    padding: 14px 16px;
+    background: rgba(232, 181, 71, 0.08);
+    border-bottom: 1px solid var(--border-strong);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    align-items: center;
+  }
+  .table-row {
+    display: grid;
+    grid-template-columns: 1fr 60px 60px 60px 1.6fr 70px;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+  .table-row:last-child { border-bottom: none; }
+  .team-name-cell { font-weight: 500; font-size: 14px; }
+  .pot-tag {
+    display: inline-block;
+    margin-left: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    padding: 2px 6px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+  .num-input, .status-select {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    border-radius: 3px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    width: 100%;
+    text-align: center;
+  }
+  .status-select { font-size: 11px; }
+  .num-input:focus, .status-select:focus { outline: none; border-color: var(--gold); }
+  .pts-cell {
+    text-align: right;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--gold);
+  }
+
+  /* RULES */
+  .rules-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 800px) { .rules-section { grid-template-columns: 1fr; } }
+  .rules-card {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px;
+  }
+  .rules-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    margin-bottom: 16px;
+    color: var(--gold);
+  }
+  .rules-card p { margin-bottom: 12px; line-height: 1.65; font-size: 14px; }
+  .rules-card ul { margin-left: 20px; margin-bottom: 12px; }
+  .rules-card li { margin-bottom: 8px; font-size: 14px; line-height: 1.6; }
+  .prize-table {
+    width: 100%;
+    margin-top: 8px;
+    border-collapse: collapse;
+  }
+  .prize-table td {
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .prize-table td:first-child {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+  }
+  .prize-table td:last-child {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--green);
+    text-align: right;
+    font-size: 16px;
+  }
+  .prize-table tr.gold td:first-child { color: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    margin-top: 60px;
+    padding: 30px 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  .save-status {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--green);
+    color: var(--bg);
+    padding: 10px 16px;
+    border-radius: 3px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    transform: translateY(100px);
+    transition: transform 0.3s ease;
+    z-index: 100;
+  }
+  .save-status.show { transform: translateY(0); }
+  .save-status.error { background: var(--red); color: white; }
+
+  .alert-banner {
+    background: rgba(232, 181, 71, 0.1);
+    border: 1px solid rgba(232, 181, 71, 0.3);
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--gold);
+  }
+  .alert-banner strong { color: var(--text); }
+
+  @media (max-width: 700px) {
+    .lb-header, .lb-row { grid-template-columns: 40px 1fr 80px; }
+    .lb-alive { display: none; }
+    .table-header, .table-row {
+      grid-template-columns: 1.2fr 50px 50px 50px 1fr 50px;
+      gap: 6px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .num-input { padding: 5px 4px; font-size: 12px; }
+    .status-select { font-size: 10px; padding: 5px 4px; }
+    .table-header { font-size: 9px; }
+    .pts-cell { font-size: 18px; }
+    .player-card { padding: 16px; }
+    .player-card .name { font-size: 22px; }
+    .player-card .player-points .pts { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">FIFA WORLD CUP · USA CANADA MEXICO · JUNE 11 — JULY 19 2026</div>
+    <h1 class="hero-title display">THE CUP <span class="accent serif">Pool</span></h1>
+    <p class="hero-sub">Eight friends. Forty-eight nations. One champion.</p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <div class="label">Players</div>
+        <div class="value">8</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Teams Each</div>
+        <div class="value">6</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Buy-in</div>
+        <div class="value gold">$50</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Total Pot</div>
+        <div class="value gold">$400</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="standings">Standings</button>
+  <button class="tab-btn" data-tab="players">Players & Teams</button>
+  <button class="tab-btn" data-tab="results">Update Results</button>
+  <button class="tab-btn" data-tab="scoring">Scoring</button>
+  <button class="tab-btn" data-tab="rules">Pool Rules</button>
+</nav>
+
+<main class="tab-content">
+
+  <!-- STANDINGS -->
+  <div class="tab-pane active" id="standings">
+    <h2 class="section-title display">LIVE STANDINGS</h2>
+    <p class="section-sub">Updated as results are entered</p>
+    <div class="leaderboard" id="leaderboard"></div>
+  </div>
+
+  <!-- PLAYERS & TEAMS -->
+  <div class="tab-pane" id="players">
+    <h2 class="section-title display">PLAYERS & TEAMS</h2>
+    <p class="section-sub">Random draft · 4 tiers · 6 teams each</p>
+    <div class="players-grid" id="players-grid"></div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="tab-pane" id="results">
+    <h2 class="section-title display">UPDATE RESULTS</h2>
+    <p class="section-sub">Any player can update · Saves automatically · Visible to all</p>
+    <div class="alert-banner">
+      <strong>How to use:</strong> Update each team's group W/D/L as games happen. Set the bracket status when teams advance or are eliminated. Scores recalculate automatically.
+    </div>
+    <div class="results-controls">
+      <button class="filter-btn active" data-pot="all">All Pots</button>
+      <button class="filter-btn" data-pot="1">Pot 1 · Elite</button>
+      <button class="filter-btn" data-pot="2">Pot 2 · Strong</button>
+      <button class="filter-btn" data-pot="3">Pot 3 · Mid</button>
+      <button class="filter-btn" data-pot="4">Pot 4 · Lower</button>
+    </div>
+    <div class="teams-table" id="teams-table">
+      <div class="table-header">
+        <div>Team</div>
+        <div>W</div>
+        <div>D</div>
+        <div>L</div>
+        <div>Bracket Status</div>
+        <div style="text-align:right">Pts</div>
+      </div>
+      <div id="teams-rows"></div>
+    </div>
+  </div>
+
+  <!-- SCORING -->
+  <div class="tab-pane" id="scoring">
+    <h2 class="section-title display">SCORING SYSTEM</h2>
+    <p class="section-sub">Group-stage performance + progressive knockout bonuses</p>
+    <div class="scoring-grid">
+      <div class="scoring-card">
+        <h3>Group Stage</h3>
+        <div class="score-row">
+          <div class="label-text">Win<small>Per group-stage win</small></div>
+          <div class="points">+3</div>
+        </div>
+        <div class="score-row">
+          <div class="label-text">Draw<small>Per group-stage draw</small></div>
+          <div class="points">+1</div>
+        </div>
+        <div class="score-row">
+          <div class="label-text">Loss<small>Group-stage loss</small></div>
+          <div class="points">+0</div>
+        </div>
+      </div>
+      <div class="scoring-card">
+        <h3>Knockout Bonuses</h3>
+        <div class="score-row">
+          <div class="label-text">Made R32<small>Top 2 + 8 best 3rd-place</small></div>
+          <div class="points green">+5</div>
+        </div>
+        <div class="score-row">
+          <div class="label-text">Won R32 → R16<small>Round of 16</small></div>
+          <div class="points green">+8</div>
+        </div>
+        <div class="score-row">
+          <div class="label-text">Won R16 → QF<small>Quarterfinals</small></div>
+          <div class="points green">+13</div>
+        </div>
+        <div class="score-row">
+          <div class="label-text">Won QF → SF<small>Semifinals</small></div>
+          <div class="points green">+21</div>
+        </div>
+        <div class="score-row">
+          <div class="label-text">Won SF → Final<small>World Cup Final</small></div>
+          <div class="points green">+34</div>
+        </div>
+        <div class="score-row">
+          <div class="label-text">Won the Final<small>Champion · highest reward</small></div>
+          <div class="points">+55</div>
+        </div>
+      </div>
+    </div>
+    <div class="scoring-card" style="margin-top:24px">
+      <h3>Quick Math</h3>
+      <p style="font-size:14px;line-height:1.7;">A team that wins all three group games and goes on to lift the trophy banks <strong style="color:var(--gold)">9 + 5 + 8 + 13 + 21 + 34 + 55 = 145 pts</strong>. A team eliminated in the group stage with 1 win and 1 draw earns just <strong>4 pts</strong>. Quarterfinal exit with a strong group: ~35 pts. <strong>Bonuses are cumulative</strong> — the deeper your team goes, the more they pay.</p>
+      <p style="font-size:14px;line-height:1.7;margin-top:8px;color:var(--muted)">Tiebreaker: total goal difference across all your teams (manual lookup).</p>
+    </div>
+  </div>
+
+  <!-- RULES -->
+  <div class="tab-pane" id="rules">
+    <h2 class="section-title display">POOL RULES</h2>
+    <p class="section-sub">Buy-in · Payouts · How the draft works</p>
+    <div class="rules-section">
+      <div class="rules-card">
+        <h3>Buy-in & Payouts</h3>
+        <p><strong>$50 per person × 8 players = $400 pot</strong></p>
+        <p>Recommended payout split (top 3):</p>
+        <table class="prize-table">
+          <tr class="gold"><td>1st</td><td>$250</td></tr>
+          <tr><td>2nd</td><td>$100</td></tr>
+          <tr><td>3rd</td><td>$50</td></tr>
+        </table>
+        <p style="margin-top:14px;color:var(--muted);font-size:13px">Alternative splits to consider: <em>winner-takes-most</em> ($300/$100), <em>top-two only</em> ($280/$120), or <em>steeper split</em> ($200/$120/$80).</p>
+      </div>
+
+      <div class="rules-card">
+        <h3>The Draft</h3>
+        <p>All 48 teams were divided into 4 pots based on FIFA's official seeding (the same pots used for the Dec 5 2025 group draw):</p>
+        <ul>
+          <li><strong>Pot 1 · Elite</strong> — Hosts + top 9 ranked nations</li>
+          <li><strong>Pot 2 · Strong</strong> — Next 12 ranked</li>
+          <li><strong>Pot 3 · Mid</strong> — Next 12 ranked</li>
+          <li><strong>Pot 4 · Lower</strong> — Bottom 12, including playoff winners</li>
+        </ul>
+        <p>Each player gets <strong>6 teams</strong>. Within each pot, half the players draw 2 teams ("doubles") and half draw 1 ("single"). Every player ends with one "double" pot from the top half and one from the bottom half — so no one stacks all the elites.</p>
+      </div>
+
+      <div class="rules-card">
+        <h3>Tournament Format</h3>
+        <p>The 2026 World Cup is the first 48-team edition:</p>
+        <ul>
+          <li><strong>Group Stage</strong> — 12 groups of 4 (June 11–27)</li>
+          <li><strong>Round of 32</strong> — Top 2 + 8 best 3rd-place teams</li>
+          <li><strong>Round of 16, QF, SF, Final</strong> — Single-elimination</li>
+          <li><strong>Final</strong> — July 19 at MetLife Stadium</li>
+        </ul>
+        <p>104 total matches across 39 days. Teams reaching the final play 8 games (one more than the old format).</p>
+      </div>
+
+      <div class="rules-card">
+        <h3>House Rules</h3>
+        <ul>
+          <li>All buy-ins due before the opening match (June 11).</li>
+          <li>Anyone can update results — share this page link with the group.</li>
+          <li>Disputes resolved by majority vote among the 8 players.</li>
+          <li>If a team withdraws, its remaining matches count as 0–0 draws (1 pt each game).</li>
+          <li>Final results locked when the Cup is lifted on July 19.</li>
+          <li>Tiebreaker for tied final scores: total goal differential of your 6 teams.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  THE CUP POOL · 2026 · POWERED BY FRIENDSHIP & PETTY TRASH-TALK
+</footer>
+
+<div class="save-status" id="save-status">SAVED</div>
+
+<script>
+// ============ DATA ============
+const PLAYERS = {
+  Ammar:    { pool1: ["Mexico","Netherlands"],     pool2: ["Australia"],          pool3: ["Tunisia","Algeria"],     pool4: ["Cabo Verde"] },
+  Nick:     { pool1: ["Canada","England"],         pool2: ["Uruguay"],            pool3: ["Qatar","Saudi Arabia"],  pool4: ["Jordan"] },
+  Varun:    { pool1: ["France","Germany"],         pool2: ["South Korea"],        pool3: ["Côte d'Ivoire"],         pool4: ["Bosnia & Herzegovina","DR Congo"] },
+  Shivaan:  { pool1: ["Belgium","Portugal"],       pool2: ["Senegal"],            pool3: ["South Africa"],          pool4: ["New Zealand","Türkiye"] },
+  Sam:      { pool1: ["USA"],                       pool2: ["Ecuador","Croatia"],  pool3: ["Scotland","Uzbekistan"], pool4: ["Iraq"] },
+  Eric:     { pool1: ["Brazil"],                    pool2: ["Iran","Austria"],     pool3: ["Norway","Egypt"],        pool4: ["Curaçao"] },
+  Tanay:    { pool1: ["Spain"],                     pool2: ["Japan","Morocco"],    pool3: ["Paraguay"],              pool4: ["Czechia","Haiti"] },
+  Campbell: { pool1: ["Argentina"],                 pool2: ["Colombia","Switzerland"], pool3: ["Panama"],            pool4: ["Sweden","Ghana"] }
+};
+
+// Build team -> {owner, pot} map
+const TEAM_OWNER = {};
+const TEAM_POT   = {};
+const ALL_TEAMS  = [];
+for (const [player, pools] of Object.entries(PLAYERS)) {
+  for (const [poolKey, teams] of Object.entries(pools)) {
+    const pot = parseInt(poolKey.replace('pool',''));
+    for (const t of teams) {
+      TEAM_OWNER[t] = player;
+      TEAM_POT[t]   = pot;
+      ALL_TEAMS.push(t);
+    }
+  }
+}
+ALL_TEAMS.sort();
+
+const SCORING = {
+  win: 3, draw: 1, loss: 0,
+  bracketBonus: { group: 0, r32: 5, r16: 13, qf: 26, sf: 47, final: 81, champion: 136 }
+  // cumulative bonuses: r32=5, +R32 win 8→r16=13, +13→qf=26, +21→sf=47, +34→final=81, +55→champion=136
+};
+
+const STATUS_LABELS = {
+  group: "Group Stage",
+  r32: "Made R32 (out)",
+  r16: "Made R16 (out)",
+  qf:  "Made QF (out)",
+  sf:  "Made SF (out)",
+  final: "Made Final (Runner-up)",
+  champion: "🏆 Champion"
+};
+
+const PRIZE = { 1: "$250", 2: "$100", 3: "$50" };
+
+// ============ STATE ============
+// Default state: every team in group, 0/0/0 record
+function defaultState() {
+  const teams = {};
+  for (const t of ALL_TEAMS) {
+    teams[t] = { w: 0, d: 0, l: 0, status: 'group' };
+  }
+  return { teams, lastUpdated: null };
+}
+
+let STATE = defaultState();
+
+async function loadState() {
+  try {
+    const result = await window.storage.get('cup-pool-state', true);
+    if (result && result.value) {
+      const parsed = JSON.parse(result.value);
+      // Merge with defaults to handle missing teams
+      const merged = defaultState();
+      for (const t of ALL_TEAMS) {
+        if (parsed.teams && parsed.teams[t]) {
+          merged.teams[t] = { ...merged.teams[t], ...parsed.teams[t] };
+        }
+      }
+      merged.lastUpdated = parsed.lastUpdated;
+      STATE = merged;
+    }
+  } catch (e) {
+    // No saved state yet — use default
+    console.log('No prior state, using defaults.');
+  }
+}
+
+let saveTimeout = null;
+function showSaveStatus(text, isError) {
+  const el = document.getElementById('save-status');
+  el.textContent = text;
+  el.classList.toggle('error', !!isError);
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 1800);
+}
+
+async function saveState() {
+  STATE.lastUpdated = new Date().toISOString();
+  try {
+    const result = await window.storage.set('cup-pool-state', JSON.stringify(STATE), true);
+    if (!result) showSaveStatus('SAVE FAILED', true);
+    else showSaveStatus('SAVED');
+  } catch (e) {
+    showSaveStatus('SAVE FAILED', true);
+    console.error(e);
+  }
+}
+
+function debouncedSave() {
+  clearTimeout(saveTimeout);
+  saveTimeout = setTimeout(saveState, 500);
+}
+
+// ============ SCORING ============
+function calcTeamPoints(team) {
+  const t = STATE.teams[team] || { w:0, d:0, l:0, status:'group' };
+  let pts = t.w * SCORING.win + t.d * SCORING.draw;
+  pts += SCORING.bracketBonus[t.status] || 0;
+  return pts;
+}
+
+function calcPlayerPoints(player) {
+  let total = 0;
+  const pools = PLAYERS[player];
+  for (const teams of Object.values(pools)) {
+    for (const t of teams) total += calcTeamPoints(t);
+  }
+  return total;
+}
+
+function calcAliveTeams(player) {
+  let alive = 0;
+  const pools = PLAYERS[player];
+  for (const teams of Object.values(pools)) {
+    for (const t of teams) {
+      const status = (STATE.teams[t]||{}).status || 'group';
+      // A team is "still alive" if their status hasn't been set to a final eliminated state.
+      // We treat 'group' as still in group stage (could still advance), and other statuses
+      // mean they reached that stage. Without explicit "eliminated" we count those still progressing.
+      // Simplification: alive = champion OR final-still-pending. We'll just show progress.
+      if (status === 'champion') alive++;
+    }
+  }
+  return alive;
+}
+
+function getPlayerProgress(player) {
+  // Count teams by furthest stage reached
+  const pools = PLAYERS[player];
+  const stages = { group:0, r32:0, r16:0, qf:0, sf:0, final:0, champion:0 };
+  for (const teams of Object.values(pools)) {
+    for (const t of teams) {
+      const s = (STATE.teams[t]||{}).status || 'group';
+      stages[s]++;
+    }
+  }
+  return stages;
+}
+
+// ============ RENDER ============
+function renderLeaderboard() {
+  const standings = Object.keys(PLAYERS).map(p => ({
+    name: p,
+    points: calcPlayerPoints(p),
+    progress: getPlayerProgress(p)
+  })).sort((a,b) => b.points - a.points);
+
+  let html = `
+    <div class="lb-header">
+      <div>#</div><div>Player</div><div>Furthest</div><div>Points</div>
+    </div>
+  `;
+  standings.forEach((s, i) => {
+    const rank = i + 1;
+    const cls = rank <= 3 ? `top-${rank}` : '';
+    let furthest = '—';
+    for (const stage of ['champion','final','sf','qf','r16','r32','group']) {
+      if (s.progress[stage] > 0) {
+        furthest = stage === 'group' ? 'Group' :
+                   stage === 'r32' ? 'R32' :
+                   stage === 'r16' ? 'R16' :
+                   stage === 'qf' ? 'QF' :
+                   stage === 'sf' ? 'SF' :
+                   stage === 'final' ? 'Final' : '🏆 Champ';
+        break;
+      }
+    }
+    let prize = '';
+    if (rank <= 3 && PRIZE[rank]) {
+      prize = `<span class="lb-prize">${PRIZE[rank]} prize pool</span>`;
+    }
+    html += `
+      <div class="lb-row ${cls}">
+        <div class="lb-rank">${rank}</div>
+        <div>
+          <div class="lb-name">${s.name}</div>
+          ${prize}
+        </div>
+        <div class="lb-alive">${furthest}</div>
+        <div class="lb-points">${s.points}</div>
+      </div>
+    `;
+  });
+  document.getElementById('leaderboard').innerHTML = html;
+}
+
+function renderPlayers() {
+  const grid = document.getElementById('players-grid');
+  let html = '';
+  const poolColors = { 1: 'var(--gold)', 2: '#d4a4eb', 3: '#88c0d0', 4: 'var(--green)' };
+  const poolNames = { 1: 'Pot 1 · Elite', 2: 'Pot 2 · Strong', 3: 'Pot 3 · Mid', 4: 'Pot 4 · Lower' };
+  for (const [player, pools] of Object.entries(PLAYERS)) {
+    let chips = '';
+    for (let pot = 1; pot <= 4; pot++) {
+      const teams = pools[`pool${pot}`];
+      if (!teams.length) continue;
+      let teamChips = '';
+      for (const team of teams) {
+        const ts = STATE.teams[team] || { w:0,d:0,l:0,status:'group' };
+        const cls = ts.status === 'champion' ? 'champion' :
+                    (ts.status !== 'group' ? 'alive' : '');
+        const stageShort = ts.status === 'group' ? `${ts.w}-${ts.d}-${ts.l}` :
+                           ts.status === 'champion' ? '🏆' :
+                           ts.status.toUpperCase();
+        teamChips += `<span class="team-chip ${cls}"><span class="team-name">${team}</span><span class="team-status">${stageShort}</span></span>`;
+      }
+      chips += `
+        <div class="pool-block">
+          <div class="pool-label" style="color:${poolColors[pot]}">${poolNames[pot]}</div>
+          <div>${teamChips}</div>
+        </div>
+      `;
+    }
+    const pts = calcPlayerPoints(player);
+    html += `
+      <div class="player-card">
+        <div class="player-points">
+          <div class="pts">${pts}</div>
+          <div class="lbl">Points</div>
+        </div>
+        <div class="name">${player}</div>
+        ${chips}
+      </div>
+    `;
+  }
+  grid.innerHTML = html;
+}
+
+let activePotFilter = 'all';
+function renderTeamsTable() {
+  const rowsEl = document.getElementById('teams-rows');
+  const teams = ALL_TEAMS.filter(t => activePotFilter === 'all' || TEAM_POT[t] === parseInt(activePotFilter));
+  // Sort by pot, then name
+  teams.sort((a,b) => TEAM_POT[a] - TEAM_POT[b] || a.localeCompare(b));
+  let html = '';
+  for (const team of teams) {
+    const ts = STATE.teams[team] || { w:0,d:0,l:0,status:'group' };
+    const pts = calcTeamPoints(team);
+    let opts = '';
+    for (const [k, label] of Object.entries(STATUS_LABELS)) {
+      opts += `<option value="${k}" ${ts.status===k?'selected':''}>${label}</option>`;
+    }
+    html += `
+      <div class="table-row">
+        <div class="team-name-cell">
+          ${team}<span class="pot-tag">P${TEAM_POT[team]} · ${TEAM_OWNER[team]}</span>
+        </div>
+        <input type="number" class="num-input" min="0" max="3" value="${ts.w}" data-team="${team}" data-field="w">
+        <input type="number" class="num-input" min="0" max="3" value="${ts.d}" data-team="${team}" data-field="d">
+        <input type="number" class="num-input" min="0" max="3" value="${ts.l}" data-team="${team}" data-field="l">
+        <select class="status-select" data-team="${team}" data-field="status">${opts}</select>
+        <div class="pts-cell">${pts}</div>
+      </div>
+    `;
+  }
+  rowsEl.innerHTML = html;
+
+  // Wire up listeners
+  rowsEl.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener('change', e => {
+      const team = e.target.dataset.team;
+      const field = e.target.dataset.field;
+      let val = e.target.value;
+      if (field !== 'status') {
+        val = Math.max(0, Math.min(3, parseInt(val) || 0));
+        e.target.value = val;
+      }
+      STATE.teams[team][field] = val;
+      debouncedSave();
+      renderAll();
+    });
+  });
+}
+
+function renderAll() {
+  renderLeaderboard();
+  renderPlayers();
+  renderTeamsTable();
+}
+
+// ============ TABS ============
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activePotFilter = btn.dataset.pot;
+    renderTeamsTable();
+  });
+});
+
+// ============ INIT ============
+(async function init() {
+  await loadState();
+  renderAll();
+  // Periodically refresh from shared storage so all 8 see the same state
+  setInterval(async () => {
+    const before = JSON.stringify(STATE.teams);
+    await loadState();
+    if (JSON.stringify(STATE.teams) !== before) renderAll();
+  }, 15000);
+})();
+</script>
+
+</body>
+</html>
